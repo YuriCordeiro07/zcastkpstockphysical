@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="./sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="./sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="./sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="./sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="./sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZGWCA_STKP_STOCKPHYSICALAPP_SRV" xml:lang="pt" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="Z_C_STKP_StockPhysicalType" sap:semantics="aggregate" sap:label="Visão geral de estoque EWM" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.String" Nullable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="WarehouseNumber" Type="Edm.String" MaxLength="4" sap:aggregation-role="dimension" sap:display-format="UpperCase" sap:text="to_Warehouse/WarehouseName" sap:label="Nº do depósito" sap:quickinfo="Nº do depósito/complexo de depósito" sap:value-list="standard"/>
+                <Property Name="Product" Type="Edm.String" MaxLength="40" sap:aggregation-role="dimension" sap:display-format="UpperCase" sap:text="to_MaterialText/MaterialDescription" sap:label="Material" sap:quickinfo="Nº do material" sap:value-list="standard"/>
+                <Property Name="WarehouseNameSort" Type="Edm.String" MaxLength="40" sap:aggregation-role="dimension" sap:label=""/>
+                <Property Name="NodeId" Type="Edm.String" MaxLength="6" sap:aggregation-role="dimension" sap:display-format="NonNegative" sap:label="Categoria do Material" sap:quickinfo="Interno: ID de um nó" sap:value-list="standard"/>
+                <Property Name="NodeCluster" Type="Edm.String" MaxLength="8" sap:aggregation-role="dimension" sap:display-format="UpperCase" sap:text="to_ProductCategory/ProductCategoryText" sap:label="ID Categoria do mate" sap:quickinfo="ID Categoria do material" sap:value-list="standard"/>
+                <Property Name="NodeDescription" Type="Edm.String" MaxLength="30" sap:aggregation-role="dimension" sap:label="Categoria do Material" sap:quickinfo="Nome ID agrupamento de nós"/>
+                <Property Name="F1StockQuantity" Type="Edm.Decimal" Precision="10" Scale="0" sap:aggregation-role="measure" sap:label="Quantidade" sap:filterable="false"/>
+                <Property Name="F2StockQuantity" Type="Edm.Decimal" Precision="10" Scale="0" sap:aggregation-role="measure" sap:label="Quantidade" sap:filterable="false"/>
+                <Property Name="S6StockQuantity" Type="Edm.Decimal" Precision="10" Scale="0" sap:aggregation-role="measure" sap:label="Quantidade" sap:filterable="false"/>
+                <Property Name="B5StockQuantity" Type="Edm.Decimal" Precision="10" Scale="0" sap:aggregation-role="measure" sap:label="Quantidade" sap:filterable="false"/>
+                <Property Name="ttlStockQuantityTotal" Type="Edm.Decimal" Precision="10" Scale="0" sap:aggregation-role="measure" sap:label="Quantidade total" sap:quickinfo="Quantidade" sap:filterable="false"/>
+                <Property Name="F1Percentage" Type="Edm.Decimal" Precision="7" Scale="2" sap:aggregation-role="measure" sap:unit="UnitOfMeasure" sap:label="Porcentagem" sap:quickinfo="Percentual" sap:filterable="false"/>
+                <Property Name="F2Percentage" Type="Edm.Decimal" Precision="7" Scale="2" sap:aggregation-role="measure" sap:unit="UnitOfMeasure" sap:label="Porcentagem" sap:quickinfo="Percentual" sap:filterable="false"/>
+                <Property Name="S6Percentage" Type="Edm.Decimal" Precision="7" Scale="2" sap:aggregation-role="measure" sap:unit="UnitOfMeasure" sap:label="Porcentagem" sap:quickinfo="Percentual" sap:filterable="false"/>
+                <Property Name="B5Percentage" Type="Edm.Decimal" Precision="7" Scale="2" sap:aggregation-role="measure" sap:unit="UnitOfMeasure" sap:label="Porcentagem" sap:quickinfo="Percentual" sap:filterable="false"/>
+                <Property Name="TotalPercentage" Type="Edm.Decimal" Precision="7" Scale="2" sap:aggregation-role="measure" sap:unit="UnitOfMeasure" sap:label="Porcentagem Total" sap:quickinfo="Percentual" sap:filterable="false"/>
+                <Property Name="BranchGrouping" Type="Edm.String" MaxLength="40" sap:aggregation-role="dimension" sap:label=""/>
+                <Property Name="BrazilRegion" Type="Edm.String" MaxLength="40" sap:aggregation-role="dimension" sap:label="Denominação" sap:heading=""/>
+                <Property Name="UnitOfMeasure" Type="Edm.String" MaxLength="3" sap:aggregation-role="dimension" sap:label="Unid.medida interna" sap:quickinfo="Unidade de medida" sap:semantics="unit-of-measure"/>
+                <NavigationProperty Name="to_B5Percentage" Relationship="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.assoc_99EE352F38ADB85F4B5C2D19A5BF7E3C" FromRole="FromRole_assoc_99EE352F38ADB85F4B5C2D19A5BF7E3C" ToRole="ToRole_assoc_99EE352F38ADB85F4B5C2D19A5BF7E3C"/>
+                <NavigationProperty Name="to_F1Percentage" Relationship="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.assoc_C377B9F43B251E0D82097923DF314739" FromRole="FromRole_assoc_C377B9F43B251E0D82097923DF314739" ToRole="ToRole_assoc_C377B9F43B251E0D82097923DF314739"/>
+                <NavigationProperty Name="to_F2Percentage" Relationship="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.assoc_7DD63DC43D82E579DE5E72E81E60BEEC" FromRole="FromRole_assoc_7DD63DC43D82E579DE5E72E81E60BEEC" ToRole="ToRole_assoc_7DD63DC43D82E579DE5E72E81E60BEEC"/>
+                <NavigationProperty Name="to_MaterialText" Relationship="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.assoc_4928957EDB859D7A587895489DA5D440" FromRole="FromRole_assoc_4928957EDB859D7A587895489DA5D440" ToRole="ToRole_assoc_4928957EDB859D7A587895489DA5D440"/>
+                <NavigationProperty Name="to_ProductCategory" Relationship="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.assoc_97BDA854670C028C418A7C2E26B21DC7" FromRole="FromRole_assoc_97BDA854670C028C418A7C2E26B21DC7" ToRole="ToRole_assoc_97BDA854670C028C418A7C2E26B21DC7"/>
+                <NavigationProperty Name="to_S6Percentage" Relationship="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.assoc_3DEF7BD63383602A61A5243DFA3A3788" FromRole="FromRole_assoc_3DEF7BD63383602A61A5243DFA3A3788" ToRole="ToRole_assoc_3DEF7BD63383602A61A5243DFA3A3788"/>
+                <NavigationProperty Name="to_Warehouse" Relationship="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.assoc_1D7ABCA08658F8F2D9BADD7CB69A1691" FromRole="FromRole_assoc_1D7ABCA08658F8F2D9BADD7CB69A1691" ToRole="ToRole_assoc_1D7ABCA08658F8F2D9BADD7CB69A1691"/>
+            </EntityType>
+            <EntityType Name="Z_I_MAKTType" sap:label="Descrição de materiais - Basic" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Material"/>
+                    <PropertyRef Name="Language"/>
+                </Key>
+                <Property Name="Material" Type="Edm.String" Nullable="false" MaxLength="40" sap:display-format="UpperCase" sap:text="MaterialDescription" sap:label="Material" sap:quickinfo="Nº do material"/>
+                <Property Name="Language" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Código de idioma"/>
+                <Property Name="MaterialDescription" Type="Edm.String" MaxLength="40" sap:label="Texto breve material" sap:quickinfo="Texto breve de material"/>
+            </EntityType>
+            <EntityType Name="Z_I_STKP_EWM_WarehouseNumberType" sap:label="Número dos depósitos" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Warehouse"/>
+                </Key>
+                <Property Name="Warehouse" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:text="WarehouseName" sap:label="Nº do depósito" sap:quickinfo="Nº do depósito/complexo de depósito"/>
+                <Property Name="WarehouseName" Type="Edm.String" MaxLength="40" sap:label="Denominação"/>
+            </EntityType>
+            <EntityType Name="Z_I_STKP_PercentageByStockTypeType" sap:label="Porcentagem estoque do material pelo tipo de estoque" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="WarehouseNumber"/>
+                    <PropertyRef Name="Product"/>
+                    <PropertyRef Name="StockType"/>
+                </Key>
+                <Property Name="WarehouseNumber" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Nº do depósito" sap:quickinfo="Nº do depósito/complexo de depósito"/>
+                <Property Name="Product" Type="Edm.String" Nullable="false" MaxLength="40" sap:display-format="UpperCase" sap:label="Material" sap:quickinfo="Nº do material"/>
+                <Property Name="StockType" Type="Edm.String" Nullable="false" MaxLength="2" sap:display-format="UpperCase" sap:label="Tipo de estoque"/>
+                <Property Name="StockTypePercentage" Type="Edm.Decimal" Precision="16" Scale="3"/>
+            </EntityType>
+            <EntityType Name="Z_I_STKP_ProductCategoryType" sap:label="Categoria do Produto" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ProductCategory"/>
+                    <PropertyRef Name="NodeId"/>
+                </Key>
+                <Property Name="ProductCategory" Type="Edm.String" Nullable="false" MaxLength="8" sap:display-format="UpperCase" sap:text="ProductCategoryText" sap:label="ID Categoria do mate" sap:quickinfo="ID Categoria do material"/>
+                <Property Name="NodeId" Type="Edm.String" Nullable="false" MaxLength="6" sap:display-format="NonNegative" sap:label="ID" sap:quickinfo="Interno: ID de um nó"/>
+                <Property Name="ProductCategoryText" Type="Edm.String" MaxLength="30" sap:label="Nome Categoria mat." sap:quickinfo="Nome ID agrupamento de nós"/>
+            </EntityType>
+            <Association Name="assoc_C377B9F43B251E0D82097923DF314739" sap:content-version="1">
+                <End Type="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.Z_C_STKP_StockPhysicalType" Multiplicity="1" Role="FromRole_assoc_C377B9F43B251E0D82097923DF314739"/>
+                <End Type="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.Z_I_STKP_PercentageByStockTypeType" Multiplicity="0..1" Role="ToRole_assoc_C377B9F43B251E0D82097923DF314739"/>
+            </Association>
+            <Association Name="assoc_7DD63DC43D82E579DE5E72E81E60BEEC" sap:content-version="1">
+                <End Type="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.Z_C_STKP_StockPhysicalType" Multiplicity="1" Role="FromRole_assoc_7DD63DC43D82E579DE5E72E81E60BEEC"/>
+                <End Type="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.Z_I_STKP_PercentageByStockTypeType" Multiplicity="0..1" Role="ToRole_assoc_7DD63DC43D82E579DE5E72E81E60BEEC"/>
+            </Association>
+            <Association Name="assoc_4928957EDB859D7A587895489DA5D440" sap:content-version="1">
+                <End Type="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.Z_C_STKP_StockPhysicalType" Multiplicity="1" Role="FromRole_assoc_4928957EDB859D7A587895489DA5D440"/>
+                <End Type="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.Z_I_MAKTType" Multiplicity="0..1" Role="ToRole_assoc_4928957EDB859D7A587895489DA5D440"/>
+            </Association>
+            <Association Name="assoc_97BDA854670C028C418A7C2E26B21DC7" sap:content-version="1">
+                <End Type="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.Z_C_STKP_StockPhysicalType" Multiplicity="1" Role="FromRole_assoc_97BDA854670C028C418A7C2E26B21DC7"/>
+                <End Type="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.Z_I_STKP_ProductCategoryType" Multiplicity="0..1" Role="ToRole_assoc_97BDA854670C028C418A7C2E26B21DC7"/>
+                <ReferentialConstraint>
+                    <Principal Role="ToRole_assoc_97BDA854670C028C418A7C2E26B21DC7">
+                        <PropertyRef Name="NodeId"/>
+                        <PropertyRef Name="ProductCategory"/>
+                    </Principal>
+                    <Dependent Role="FromRole_assoc_97BDA854670C028C418A7C2E26B21DC7">
+                        <PropertyRef Name="NodeId"/>
+                        <PropertyRef Name="NodeCluster"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="assoc_3DEF7BD63383602A61A5243DFA3A3788" sap:content-version="1">
+                <End Type="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.Z_C_STKP_StockPhysicalType" Multiplicity="1" Role="FromRole_assoc_3DEF7BD63383602A61A5243DFA3A3788"/>
+                <End Type="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.Z_I_STKP_PercentageByStockTypeType" Multiplicity="0..1" Role="ToRole_assoc_3DEF7BD63383602A61A5243DFA3A3788"/>
+            </Association>
+            <Association Name="assoc_1D7ABCA08658F8F2D9BADD7CB69A1691" sap:content-version="1">
+                <End Type="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.Z_C_STKP_StockPhysicalType" Multiplicity="1" Role="FromRole_assoc_1D7ABCA08658F8F2D9BADD7CB69A1691"/>
+                <End Type="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.Z_I_STKP_EWM_WarehouseNumberType" Multiplicity="0..1" Role="ToRole_assoc_1D7ABCA08658F8F2D9BADD7CB69A1691"/>
+                <ReferentialConstraint>
+                    <Principal Role="ToRole_assoc_1D7ABCA08658F8F2D9BADD7CB69A1691">
+                        <PropertyRef Name="Warehouse"/>
+                    </Principal>
+                    <Dependent Role="FromRole_assoc_1D7ABCA08658F8F2D9BADD7CB69A1691">
+                        <PropertyRef Name="WarehouseNumber"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="assoc_99EE352F38ADB85F4B5C2D19A5BF7E3C" sap:content-version="1">
+                <End Type="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.Z_C_STKP_StockPhysicalType" Multiplicity="1" Role="FromRole_assoc_99EE352F38ADB85F4B5C2D19A5BF7E3C"/>
+                <End Type="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.Z_I_STKP_PercentageByStockTypeType" Multiplicity="0..1" Role="ToRole_assoc_99EE352F38ADB85F4B5C2D19A5BF7E3C"/>
+            </Association>
+            <EntityContainer Name="ZGWCA_STKP_STOCKPHYSICALAPP_SRV_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="Z_C_STKP_StockPhysical" EntityType="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.Z_C_STKP_StockPhysicalType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="Z_I_MAKT" EntityType="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.Z_I_MAKTType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
+                <EntitySet Name="Z_I_STKP_EWM_WarehouseNumber" EntityType="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.Z_I_STKP_EWM_WarehouseNumberType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
+                <EntitySet Name="Z_I_STKP_PercentageByStockType" EntityType="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.Z_I_STKP_PercentageByStockTypeType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="Z_I_STKP_ProductCategory" EntityType="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.Z_I_STKP_ProductCategoryType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <AssociationSet Name="assoc_4928957EDB859D7A587895489DA5D440" Association="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.assoc_4928957EDB859D7A587895489DA5D440" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="Z_C_STKP_StockPhysical" Role="FromRole_assoc_4928957EDB859D7A587895489DA5D440"/>
+                    <End EntitySet="Z_I_MAKT" Role="ToRole_assoc_4928957EDB859D7A587895489DA5D440"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_1D7ABCA08658F8F2D9BADD7CB69A1691" Association="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.assoc_1D7ABCA08658F8F2D9BADD7CB69A1691" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="Z_C_STKP_StockPhysical" Role="FromRole_assoc_1D7ABCA08658F8F2D9BADD7CB69A1691"/>
+                    <End EntitySet="Z_I_STKP_EWM_WarehouseNumber" Role="ToRole_assoc_1D7ABCA08658F8F2D9BADD7CB69A1691"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_3DEF7BD63383602A61A5243DFA3A3788" Association="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.assoc_3DEF7BD63383602A61A5243DFA3A3788" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="Z_C_STKP_StockPhysical" Role="FromRole_assoc_3DEF7BD63383602A61A5243DFA3A3788"/>
+                    <End EntitySet="Z_I_STKP_PercentageByStockType" Role="ToRole_assoc_3DEF7BD63383602A61A5243DFA3A3788"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_C377B9F43B251E0D82097923DF314739" Association="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.assoc_C377B9F43B251E0D82097923DF314739" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="Z_C_STKP_StockPhysical" Role="FromRole_assoc_C377B9F43B251E0D82097923DF314739"/>
+                    <End EntitySet="Z_I_STKP_PercentageByStockType" Role="ToRole_assoc_C377B9F43B251E0D82097923DF314739"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_97BDA854670C028C418A7C2E26B21DC7" Association="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.assoc_97BDA854670C028C418A7C2E26B21DC7" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="Z_C_STKP_StockPhysical" Role="FromRole_assoc_97BDA854670C028C418A7C2E26B21DC7"/>
+                    <End EntitySet="Z_I_STKP_ProductCategory" Role="ToRole_assoc_97BDA854670C028C418A7C2E26B21DC7"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_7DD63DC43D82E579DE5E72E81E60BEEC" Association="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.assoc_7DD63DC43D82E579DE5E72E81E60BEEC" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="Z_C_STKP_StockPhysical" Role="FromRole_assoc_7DD63DC43D82E579DE5E72E81E60BEEC"/>
+                    <End EntitySet="Z_I_STKP_PercentageByStockType" Role="ToRole_assoc_7DD63DC43D82E579DE5E72E81E60BEEC"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_99EE352F38ADB85F4B5C2D19A5BF7E3C" Association="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.assoc_99EE352F38ADB85F4B5C2D19A5BF7E3C" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="Z_C_STKP_StockPhysical" Role="FromRole_assoc_99EE352F38ADB85F4B5C2D19A5BF7E3C"/>
+                    <End EntitySet="Z_I_STKP_PercentageByStockType" Role="ToRole_assoc_99EE352F38ADB85F4B5C2D19A5BF7E3C"/>
+                </AssociationSet>
+            </EntityContainer>
+            <Annotations Target="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.Z_C_STKP_StockPhysicalType/WarehouseNumber" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Número dos depósitos"/>
+                        <PropertyValue Property="CollectionPath" String="Z_I_STKP_EWM_WarehouseNumber"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="WarehouseNumber"/>
+                                    <PropertyValue Property="ValueListProperty" String="Warehouse"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WarehouseName"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.Z_C_STKP_StockPhysicalType/Product" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Descrição de materiais - Basic"/>
+                        <PropertyValue Property="CollectionPath" String="Z_I_MAKT"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Product"/>
+                                    <PropertyValue Property="ValueListProperty" String="Material"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="MaterialDescription"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.Z_C_STKP_StockPhysicalType/NodeId" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Categoria do Produto"/>
+                        <PropertyValue Property="CollectionPath" String="Z_I_STKP_ProductCategory"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="NodeCluster"/>
+                                    <PropertyValue Property="ValueListProperty" String="ProductCategory"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="NodeId"/>
+                                    <PropertyValue Property="ValueListProperty" String="NodeId"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="ProductCategoryText"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.Z_C_STKP_StockPhysicalType/NodeCluster" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Categoria do Produto"/>
+                        <PropertyValue Property="CollectionPath" String="Z_I_STKP_ProductCategory"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="NodeCluster"/>
+                                    <PropertyValue Property="ValueListProperty" String="ProductCategory"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="NodeId"/>
+                                    <PropertyValue Property="ValueListProperty" String="NodeId"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="ProductCategoryText"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.ZGWCA_STKP_STOCKPHYSICALAPP_SRV_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Aggregation.ApplySupported">
+                    <Record>
+                        <PropertyValue Property="Transformations">
+                            <Collection>
+                                <String>aggregate</String>
+                                <String>groupby</String>
+                                <String>filter</String>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="Rollup" EnumMember="None"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZGWCA_STKP_STOCKPHYSICALAPP_SRV.ZGWCA_STKP_STOCKPHYSICALAPP_SRV_Entities/Z_C_STKP_StockPhysical" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonFilterableProperties">
+                            <Collection>
+                                <PropertyPath>ID</PropertyPath>
+                                <PropertyPath>F1StockQuantity</PropertyPath>
+                                <PropertyPath>F2StockQuantity</PropertyPath>
+                                <PropertyPath>S6StockQuantity</PropertyPath>
+                                <PropertyPath>B5StockQuantity</PropertyPath>
+                                <PropertyPath>ttlStockQuantityTotal</PropertyPath>
+                                <PropertyPath>F1Percentage</PropertyPath>
+                                <PropertyPath>F2Percentage</PropertyPath>
+                                <PropertyPath>S6Percentage</PropertyPath>
+                                <PropertyPath>B5Percentage</PropertyPath>
+                                <PropertyPath>TotalPercentage</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.SortRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonSortableProperties">
+                            <Collection>
+                                <PropertyPath>ID</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <atom:link rel="self" href="https://dev.sap.cantustore.com.br:44380/sap/opu/odata/sap/ZGWCA_STKP_STOCKPHYSICALAPP_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://dev.sap.cantustore.com.br:44380/sap/opu/odata/sap/ZGWCA_STKP_STOCKPHYSICALAPP_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
